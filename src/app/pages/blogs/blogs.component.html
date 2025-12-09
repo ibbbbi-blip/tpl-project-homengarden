@@ -1,0 +1,17 @@
+<section class="page-header">
+    <h1>Gardening Blogs</h1>
+    <p>Latest articles to help you grow smarter and greener.</p>
+  </section>
+  
+  <section class="blog-grid">
+    <div class="blog-card" *ngFor="let blog of blogs">
+      <img [src]="blog.image" alt="{{blog.title}}" />
+  
+      <div class="content">
+        <h3>{{ blog.title }}</h3>
+        <p>{{ blog.snippet }}</p>
+  
+        <a [href]="blog.link" class="read-more">Read More →</a>
+      </div>
+    </div>
+  </section>

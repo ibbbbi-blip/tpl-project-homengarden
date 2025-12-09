@@ -1,1 +1,262 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===========================================================
+   GLOBAL SETTINGS
+=========================================================== */
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Section scroll offset for navbar */
+section {
+  scroll-margin-top: 90px;
+}
+
+/* Smooth transitions */
+* {
+  transition: background 0.3s ease, color 0.3s ease, border 0.3s ease,
+              box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* ===========================================================
+   ANIMATIONS
+=========================================================== */
+
+/* Initial hidden state */
+.pre-animate,
+.before-animation {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s ease-out;
+}
+
+/* Fade In */
+.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fade In Up */
+.fade-in-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slide Left */
+.slide-left {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Slide Right */
+.slide-right {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Zoom */
+.before-animation.zoom-in {
+  transform: scale(0.85);
+}
+
+.zoom-in {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ===========================================================
+   THEME TOGGLE BUTTON
+=========================================================== */
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border: none;
+  padding: 8px 12px;
+  font-size: 1.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 99999;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* ===========================================================
+   LIGHT MODE (default)
+=========================================================== */
+
+body {
+  background: #f5fff5;
+  color: #1b3a1b;
+  font-family: "Inter", sans-serif;
+}
+
+/* Light Mode Navbar */
+nav {
+  background: #2d6a2d !important;
+  color: white !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+nav a {
+  color: white !important;
+}
+
+nav a:hover {
+  color: #c9ffca !important;
+}
+
+/* Light Mode Cards */
+.product-card,
+.service-card,
+.faq-item,
+.card {
+  background: #ffffff;
+  border: 1px solid #d8f1d8;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.product-card:hover,
+.service-card:hover,
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* Buttons */
+button,
+.btn-green,
+.about-btn {
+  background: #2e7d32;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover,
+.btn-green:hover,
+.about-btn:hover {
+  background: #256628;
+}
+
+/* Inputs */
+input,
+textarea {
+  background: #ffffff;
+  border: 1px solid #cfe9cf;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 3px rgba(46,125,50,0.25);
+}
+
+/* ===========================================================
+   DARK MODE
+=========================================================== */
+
+body.dark-mode {
+  background: #0f1a0f !important;
+  color: #e6ffe6 !important;
+}
+
+/* Dark Navbar */
+body.dark-mode nav {
+  background: #0d240d !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.6) !important;
+}
+
+body.dark-mode nav a {
+  color: #c8f7c5 !important;
+}
+
+body.dark-mode nav a.active {
+  color: #7cff7a !important;
+}
+
+/* Dark Product Cards */
+body.dark-mode .product-card {
+  background: #1b1f1b !important;
+  color: #e8ffe8 !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+}
+
+body.dark-mode .product-card:hover {
+  background: #222a22 !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6) !important;
+}
+
+/* Dark Price Badge */
+body.dark-mode .price-badge {
+  background: #63d963 !important;
+  color: #0d240d !important;
+}
+
+/* Dark Sections */
+body.dark-mode section {
+  background: #101610 !important;
+}
+
+/* Dark Headings */
+body.dark-mode h2 {
+  color: #91ff91 !important;
+}
+
+/* Dark Services */
+body.dark-mode .service-card {
+  background: #1a1f1a !important;
+  color: #d8ffd8 !important;
+}
+
+body.dark-mode .service-card:hover {
+  background: #222922 !important;
+}
+
+/* Dark Modal */
+body.dark-mode .modal-content {
+  background: #151c15 !important;
+  color: #cfffce !important;
+}
+
+/* Dark Buttons */
+body.dark-mode button,
+body.dark-mode .about-btn {
+  background: #1f7a1f !important;
+  color: #d4ffd4 !important;
+}
+
+body.dark-mode button:hover,
+body.dark-mode .about-btn:hover {
+  background: #2ca82c !important;
+}
+
+/* Dark Newsletter */
+body.dark-mode .newsletter-box {
+  background: #1a221a !important;
+  color: #dfffdc !important;
+}
+
+/* Dark Footer */
+body.dark-mode footer {
+  background: #0a140a !important;
+  color: #b6ffb6 !important;
+}
+/* Prevent page headers from hiding behind the fixed navbar */
+.page-container {
+  padding-top: 100px; /* Adjust if your navbar is taller */
+}
+
+/* Also fix anchor/scroll offset */
+section {
+  scroll-margin-top: 110px;
+}

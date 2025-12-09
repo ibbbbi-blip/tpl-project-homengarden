@@ -1,0 +1,63 @@
+/* Hero Section */
+.page-hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: #e9f7ef;
+    border-bottom: 3px solid #2d6a4f;
+  }
+  
+  .page-hero h1 {
+    font-size: 2.5rem;
+    color: #2d6a4f;
+    margin-bottom: 10px;
+  }
+  
+  .page-hero p {
+    font-size: 1.1rem;
+    color: #555;
+  }
+  
+  /* Product Grid Layout */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 40px 20px;
+  }
+  
+  /* Product Cards */
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+  }
+  
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  
+  /* Titles */
+  .card h3 {
+    color: #1b4332;
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+  }
+  
+  /* Description */
+  .card p {
+    color: #444;
+    font-size: 0.95rem;
+  }

@@ -1,0 +1,11 @@
+<section class="page-header">
+  <h1>Gardening Accessories</h1>
+  <p>Select a category to explore products</p>
+</section>
+
+<div class="category-grid">
+  <div class="category-card" *ngFor="let c of categories" [routerLink]="c.link">
+    <img [src]="c.image" alt="{{c.title}}">
+    <h3>{{ c.title }}</h3>
+  </div>
+</div>

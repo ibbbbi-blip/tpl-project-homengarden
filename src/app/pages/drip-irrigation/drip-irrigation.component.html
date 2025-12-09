@@ -1,0 +1,16 @@
+<section class="header">
+  <h1>Drip Irrigation Systems</h1>
+  <p>Efficient water-saving solutions for home gardens and landscapes.</p>
+</section>
+
+<section class="kit-grid">
+  <div class="kit-card" *ngFor="let item of kits">
+    <img [src]="item.image" alt="{{ item.name }}">
+
+    <div class="info">
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description }}</p>
+      <span class="price">{{ item.price }}</span>
+    </div>
+  </div>
+</section>

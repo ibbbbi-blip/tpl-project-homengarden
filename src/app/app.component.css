@@ -1,0 +1,23 @@
+.page-title {
+  text-align: center;
+  margin-top: 80px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #2e602a;
+}
+
+.page-subtitle {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: #444;
+}
+
+.category-info {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #f4f9f4;
+  border-radius: 10px;
+  border: 1px solid #d9e8d9;
+}

@@ -1,0 +1,187 @@
+/* =======================================
+   NAVBAR WRAPPER
+======================================= */
+.navbar {
+  background: #2d6a4f;
+  padding: 10px 35px;              /* Reduced height */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 999999;
+  height: 70px;                    /* Force navbar smaller */
+}
+
+/* LEFT LOGO GROUP */
+.logo-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.logo {
+  color: white;
+  font-size: 1.55rem;              /* slightly smaller */
+  font-weight: bold;
+}
+
+.slogan {
+  color: white;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: -3px;
+}
+
+/* NAV LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 18px;                       /* tighter spacing */
+  white-space: nowrap;
+  flex-wrap: nowrap;
+
+  flex: 1;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 5px 8px;                /* reduced padding */
+  font-size: 0.95rem;              /* slightly smaller */
+}
+
+.nav-links a:hover {
+  color: #bff6d2;
+}
+
+/* Special class to allow clean wrapping for long categories */
+.wrap-title {
+  display: inline-block;
+  text-align: center;
+  line-height: 1.1;
+  white-space: normal;
+}
+
+/* Dropdown parent */
+.dropdown {
+  position: relative;
+}
+
+.drop-btn {
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 6px 6px 0 0;
+  transition: 0.2s;
+  display: inline-block;
+}
+
+/* Parent hover */
+.dropdown:hover .drop-btn {
+  background: #469765;
+  color: #2d6a4f;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  background: #688f6e;
+  min-width: 230px;
+  padding: 0;
+
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.18);
+
+  display: none;
+  flex-direction: column;
+  z-index: 9999999;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown-menu:hover {
+  display: flex;
+}
+
+.dropdown-menu li {
+  padding: 12px 18px;
+  border-bottom: 1px solid #688f6e;
+  list-style: none;
+}
+
+.dropdown-menu li:last-child {
+  border-bottom: none;
+}
+
+.dropdown-menu a {
+  color: #2d6a4f;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dropdown-menu li:hover {
+  background: #2e4530;
+}
+
+.nav-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Make both rows start at EXACT SAME POINT */
+.contact-item {
+  display: flex;
+  justify-content: flex-start;  /* start text at same position */
+  align-items: center;
+
+  width: 210px;                 /* ← adjust this if needed */
+  padding-left: 22px;           /* ← indent text to align under each other */
+
+  white-space: nowrap;
+  gap: 6px;
+}
+
+.contact-item:hover {
+  opacity: 1;
+  color: #bff6d2;
+}
+
+/* LOGO IMAGE RIGHT */
+.nav-image-logo {
+  margin-left: 20px;
+  height: 40px;              /* smaller for balanced navbar */
+  flex-shrink: 0;
+}
+/* BACKGROUND IMAGE BEHIND NAVBAR (HTML <img> version) */
+.nav-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;        /* FULL WIDTH */
+  height: 100%;       /* FULL HEIGHT */
+  object-fit: cover;  /* stretch to fill */
+  
+  opacity: 0.05;      /* extremely faint */
+  z-index: 0;
+
+  pointer-events: none; /* prevent blocking clicks */
+}
+
+/* Make sure navbar content stays above image */
+.navbar > * {
+  position: relative;
+  z-index: 2;
+}

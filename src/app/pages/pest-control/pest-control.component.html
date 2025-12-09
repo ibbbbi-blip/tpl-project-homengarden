@@ -1,0 +1,16 @@
+<section class="page-hero">
+  <h1>Garden Pest Control</h1>
+  <p>Protect your plants with safe and effective solutions.</p>
+</section>
+
+<section class="category-grid">
+  <a
+    class="category-card"
+    *ngFor="let c of categories"
+    [routerLink]="c.link"
+  >
+    <img [src]="c.img" [alt]="c.title" />
+    <h3>{{ c.title }}</h3>
+    <p>{{ c.desc }}</p>
+  </a>
+</section>

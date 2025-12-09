@@ -1,0 +1,79 @@
+/* ensure anchor cards behave like blocks */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+  
+  /* Use anchor element styling */
+  .category-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;       /* remove underline */
+    color: inherit;              /* keep text color */
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: transform .26s ease, box-shadow .26s ease;
+    cursor: pointer;
+  }
+  
+  .category-card:hover,
+  .category-card:focus {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.20);
+    outline: none;
+  }
+  
+  /* image */
+  .category-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+  
+  /* title / desc */
+  .category-card h3 {
+    font-size: 1.3rem;
+    color: #2d6a4f;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  
+  .category-card p {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 0;
+  }
+  
+  /* keyboard-accessible focus style */
+  .category-card:focus-visible {
+    box-shadow: 0 0 0 4px rgba(45,106,79,0.12), 0 8px 24px rgba(0,0,0,0.20);
+  }
+  /* Center the page title + subtitle */
+.page-hero {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+  }
+  
+  .page-hero h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #2d6a4f;
+    margin-bottom: 10px;
+  }
+  
+  .page-hero p {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto;
+  }

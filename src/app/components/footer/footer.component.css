@@ -1,0 +1,30 @@
+.footer {
+    background: #1b5e20;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  
+  .footer .logo {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  
+  .footer .tagline {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    opacity: 0.9;
+  }
+  
+  .footer .info p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+  }
+  
+  .footer .copyright {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }

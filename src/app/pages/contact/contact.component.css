@@ -1,0 +1,112 @@
+.contact-container {
+  width: min(1150px, 92%);
+  margin: 40px auto;
+}
+
+.page-title {
+  text-align: center;
+  color: #2d6a4f;
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.contact-content {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* LEFT: FORM */
+.contact-form {
+  flex: 1;
+  min-width: 330px;
+  padding: 25px;
+  background: white;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  border-radius: 12px;
+}
+
+.contact-form h2 {
+  color: #2d6a4f;
+  margin-bottom: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+}
+
+.contact-form textarea {
+  height: 130px;
+  resize: none;
+}
+
+.send-btn {
+  width: 100%;
+  background: #2d6a4f;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.send-btn:hover {
+  background: #1e583f;
+}
+
+/* RIGHT: INFO + MAP */
+.contact-info {
+  flex: 1;
+  min-width: 330px;
+}
+
+.contact-info h2 {
+  color: #2d6a4f;
+  margin-bottom: 10px;
+}
+
+.contact-info p {
+  margin: 6px 0;
+  font-size: 1rem;
+  color: #444;
+}
+
+/* WhatsApp button */
+.whatsapp-btn {
+  display: inline-block;
+  background: #25D366;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin: 10px 0 20px 0;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+.whatsapp-btn:hover {
+  background: #1ebe5d;
+  transform: translateY(-3px);
+}
+
+/* MAP */
+.map-box {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
