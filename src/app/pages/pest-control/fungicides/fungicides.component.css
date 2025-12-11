@@ -1,79 +1,112 @@
-/* =======================================
-   BEAUTIFUL HERO BANNER WITH tools2.jpg
-======================================= */
-
-
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.25); /* soft dark overlay */
-}
-
-.hero-content {
-  position: relative;
-  z-index: 5;
+.page-header {
   text-align: center;
-  top: 50%;
-  transform: translateY(-50%);
-  color: white;
-}
-
-.hero-content h1 {
-  font-size: 2.6rem;
-  margin-bottom: 10px;
-  font-weight: 700;
-}
-
-.hero-content p {
-  font-size: 1.2rem;
-}
-
-/* =======================================
-   PRODUCT GRID – SAME AS YOUR OLD STYLE
-======================================= */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 25px;
   padding: 40px 20px;
+  background: #e9f5ec;
+  margin-bottom: 30px;
 }
 
-.card {
+.page-header h1 {
+  font-size: 2.4rem;
+  color: #2d6a4f;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+/* Grid */
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 20px 40px;
+}
+
+.item-card {
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px;
   text-align: center;
   transition: 0.3s ease;
-  cursor: pointer;
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 6px 22px rgba(0,0,0,0.18);
-}
-
-.card img {
+.item-card img {
   width: 100%;
-  height: 260px;
+  height: 270px;
   object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 15px;
 }
 
-.card h3 {
-  color: #1b4332;
-  margin-bottom: 8px;
+.item-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.item-card h3 {
+  margin: 15px 0 5px;
+  color: #2d6a4f;
   font-size: 1.3rem;
 }
 
-.card p {
-  color: #444;
-  font-size: 1.05rem;
+.item-card p {
+  color: #555;
+  font-size: 0.95rem;
+}
+.packing {
+  font-weight: 600;
+  color: #2d6a4f;
+  margin: 8px 0;
+}
+
+.use-btn {
+  display: block;
+  margin: 12px auto 0 auto; /* centers horizontally */
+  padding: 8px 14px;
+  background: #2d6a4f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-align: center;
+}
+
+.use-btn:hover {
+  background: #1b4332;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Smooth expanding container */
+.use-text {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background: #f1f8f3;
+  border-radius: 8px;
+  margin-top: 10px;
+  padding: 0 10px;
+}
+
+.use-text.open {
+  max-height: 500px;
+  padding: 10px;
+}
+
+/* Typewriter style */
+.typewriter {
+  white-space: pre-wrap;
+  display: inline-block;
+  font-size: 0.9rem;
+  color: #333;
 }
 /* -------- WIDE HERO BANNER -------- */
 .wide-banner {
@@ -86,14 +119,16 @@
   max-width: 1400px;
 }
 
-/* Background Image */
 .wide-banner-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: center;
   filter: brightness(55%);
+  display: block;
+  margin: 0 auto; /* centers image inside container */
 }
+
 
 /* Centered Text Overlay */
 .wide-banner-content {

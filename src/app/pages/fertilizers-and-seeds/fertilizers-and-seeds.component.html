@@ -1,12 +1,17 @@
-<section class="page-header">
-  <h1>Fertilizers & Seeds</h1>
-  <p>Nurture your plants with the best fertilizers and premium seeds.</p>
-</section>
-
 <section class="item-grid">
   <div class="item-card" *ngFor="let item of items">
-    <img [src]="item.image" alt="{{item.title}}" />
-    <h3>{{ item.title }}</h3>
-    <p>{{ item.description }}</p>
+    <img [src]="item.image" alt="{{ item.tradeName }}" />
+
+    <h3>{{ item.tradeName }}</h3>
+    <p class="packing">Packing: {{ item.packing }}</p>
+
+    <button class="use-btn" (click)="toggleUse(item)">
+      Use
+      <span class="arrow" [class.open]="item.showUse">&#9662;</span>
+    </button>
+
+    <div class="use-text" [class.open]="item.showUse">
+      <span class="typewriter">{{ item.typedUse }}</span>
+    </div>
   </div>
 </section>
