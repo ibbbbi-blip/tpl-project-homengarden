@@ -1,16 +1,111 @@
-<section class="header">
-  <h1>Drip Irrigation Systems</h1>
-  <p>Efficient water-saving solutions for home gardens and landscapes.</p>
+<section class="category-hero">
+  <div class="hero-background">
+    <img src="assets/dripirig.jpg" alt="Drip Irrigation Systems" class="hero-image">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Water Efficiency</div>
+    <h1>Drip Irrigation Systems</h1>
+    <p>Efficient water-saving solutions for home gardens and landscapes.</p>
+  </div>
 </section>
 
-<section class="kit-grid">
-  <div class="kit-card" *ngFor="let item of kits">
-    <img [src]="item.image" alt="{{ item.name }}">
+<section class="kits-section">
+  <div class="container">
+    <h2 class="section-title">System Components</h2>
+    <div class="kit-grid">
+      <div class="kit-card" *ngFor="let item of kits">
+        <div class="kit-image-wrapper">
+          <img [src]="item.image" [alt]="item.name">
+        </div>
+        <div class="kit-info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="info">
-      <h3>{{ item.name }}</h3>
-      <p>{{ item.description }}</p>
-      <span class="price">{{ item.price }}</span>
+<section class="drip-info-section">
+  <div class="container">
+    <div class="info-card">
+      <h2>What is Drip Irrigation?</h2>
+
+      <p>
+        Drip irrigation is a low-pressure system for precision water delivery.
+        It uses a system of pipes, tubing, and emitters or sprinklers.
+        Drip irrigation is also sometimes known as trickle irrigation or
+        micro-irrigation, and water is delivered in low amounts but over long
+        periods of time.
+      </p>
+
+      <p>
+        Compared to traditional irrigation methods such as center pivot irrigation
+        or flood irrigation, a drip or micro-irrigation system can increase a
+        farmer's water efficiency by up to 70% and reduce energy costs by 50%.
+      </p>
+
+      <div *ngIf="showMore" class="read-more-content">
+        <p>
+          Water use in food production is a growing problem in the face of climate
+          change and a rising global population. Water is an increasingly scarce
+          global resource, and agriculture is the biggest consumer of our planet's
+          finite water resources. Globally, agriculture uses 70% of the world's
+          fresh water supply and 95% of all water withdrawals in some developing
+          countries.
+        </p>
+
+        <p>
+          Drip irrigation is the most water-efficient irrigation system, capable of
+          dramatically reducing a farm's water use while increasing crop yields
+          and quality. But, like every irrigation system, drip irrigation isn't a
+          magic bullet. Drip irrigation is expensive to install and labor-intensive,
+          and may not pencil out in lower-value crops.
+        </p>
+
+        <h3>Components of a Drip Irrigation System</h3>
+
+        <p>
+          Drip irrigation systems consist of various components channeling water
+          from its source: pump or pressurized water source, water filters,
+          backwash controller, pressure control valve, distribution lines, meters,
+          hand-operated or electronic control block valves, tubes, fittings, and
+          accessories, emitting devices, and chemical injectors.
+          Most large drip irrigation systems include some type of filter to prevent
+          clogging. Without effective filtration, the equipment can be clogged or
+          bio-clogged.
+        </p>
+
+        <ul class="components-list">
+          <li><strong>Water Source:</strong> Irrigation water can come from a well, cistern, city council supply, or any
+            other source that provides enough water.</li>
+          <li><strong>Pump or Pressurized Water Source:</strong> The water source should have enough pressure to move
+            water throughout the irrigation system.</li>
+          <li><strong>Filters:</strong> Prevent particles from clogging the system. Main types include disc filters,
+            screen filters, and gravel filters.</li>
+          <li><strong>Backwash Controllers:</strong> These devices prevent water from flowing back to the water supply
+            system.</li>
+          <li><strong>Pressure Control Valves:</strong> These maintain the water pressure in the water supply line to
+            ensure correct operating pressure.</li>
+          <li><strong>Tubing:</strong> Consists of plastic pipes which carry water from the source to the crops.</li>
+          <li><strong>Fittings and Accessories:</strong> Connecting pieces between tubings and emitters/drippers.</li>
+          <li><strong>Emitters or Drippers:</strong> The main component of a drip irrigation system that discharges
+            water to the crops.</li>
+          <li><strong>Chemical Injectors:</strong> Sub-systems set to deliver nutrients into the irrigation system.</li>
+          <li><strong>Meter:</strong> Device installed to measure the volume of water supplied to a farm.</li>
+          <li><strong>Timer:</strong> Controls the frequency and duration of watering by being programmed to turn the
+            irrigation system on and off.</li>
+        </ul>
+
+        <div class="info-image-wrapper">
+          <img src="assets/drip20.jpeg" alt="Drip Irrigation System" class="info-image">
+        </div>
+      </div>
+
+      <button class="read-more-btn" (click)="toggleReadMore()">
+        {{ showMore ? 'Read Less' : 'Read More' }}
+      </button>
     </div>
   </div>
 </section>

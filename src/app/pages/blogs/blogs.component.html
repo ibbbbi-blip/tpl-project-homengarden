@@ -1,17 +1,30 @@
-<section class="page-header">
+<section class="category-hero">
+  <div class="hero-background">
+    <div class="hero-gradient"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Knowledge Hub</div>
     <h1>Gardening Blogs</h1>
     <p>Latest articles to help you grow smarter and greener.</p>
-  </section>
-  
-  <section class="blog-grid">
-    <div class="blog-card" *ngFor="let blog of blogs">
-      <img [src]="blog.image" alt="{{blog.title}}" />
-  
-      <div class="content">
-        <h3>{{ blog.title }}</h3>
-        <p>{{ blog.snippet }}</p>
-  
-        <a [href]="blog.link" class="read-more">Read More →</a>
+  </div>
+</section>
+
+<section class="blogs-section">
+  <div class="container">
+    <div class="blog-grid">
+      <div class="blog-card" *ngFor="let blog of blogs">
+        <div class="blog-image-wrapper">
+          <img [src]="blog.image" [alt]="blog.title">
+        </div>
+        <div class="blog-content">
+          <h3>{{ blog.title }}</h3>
+          <p>{{ blog.snippet }}</p>
+          <a [href]="blog.link" class="read-more-link" target="_blank" rel="noopener">
+            Read More
+            <span class="arrow">→</span>
+          </a>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>

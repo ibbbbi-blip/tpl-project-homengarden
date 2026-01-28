@@ -1,25 +1,40 @@
 <section class="wide-banner">
   <img src="assets/fungo.jpg" class="wide-banner-img" alt="">
-
-  <div class="wide-banner-content">    
+  <div class="wide-banner-content">
     <h1>Fungicides</h1>
     <p>Protect your plants from fungal infections and root diseases.</p>
-    </div>
-  </section>
-<section class="item-grid">
-  <div class="item-card" *ngFor="let item of items">
-    <img [src]="item.image" alt="{{ item.tradeName }}" />
+  </div>
+</section>
 
-    <h3>{{ item.tradeName }}</h3>
+<section class="item-grid">
+
+  <div class="item-card" *ngFor="let item of items">
+
+    <!-- CLICK OVERLAY (navigation only) -->
+    <div class="card-overlay" (click)="goToProduct(item)"></div>
+
+    <img [src]="item.image" [alt]="item.name">
+
+    <h3>{{ item.name }}</h3>
+
     <p class="packing">Packing: {{ item.packing }}</p>
 
-    <button class="use-btn" (click)="toggleUse(item)">
+    <p class="price">
+      <b>Price:</b> Rs. {{ item.price }}
+    </p>
+
+    <button class="use-btn" (click)="toggleUse(item); $event.stopPropagation()">
       Use
-      <span class="arrow" [class.open]="item.showUse">&#9662;</span>
+      <span class="arrow" [class.rotate]="item.showUse">▾</span>
     </button>
 
-    <div class="use-text" [class.open]="item.showUse">
-      <span class="typewriter">{{ item.typedUse }}</span>
+    <div class="use-box" *ngIf="item.showUse">
+      <p class="typed">{{ item.typedUse }}</p>
     </div>
+
+    <button class="add-to-cart-btn" (click)="addToCart(item, $event)">
+      Add to Cart
+    </button>
   </div>
+
 </section>

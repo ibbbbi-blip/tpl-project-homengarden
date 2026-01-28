@@ -1,26 +1,39 @@
-<section class="page-hero">
+<section class="wide-banner">
+  <img src="assets/termite.webp" class="wide-banner-img" alt="Termite Control">
+
+  <div class="wide-banner-content">
     <h1>Termite Control</h1>
     <p>Protect your garden structures and soil from termite damage.</p>
-  </section>
-  
-  <section class="product-grid">
-  
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=70">
-      <h3>Soil Treatment Solution</h3>
-      <p>Deep penetration formula for eliminating termites underground.</p>
+  </div>
+</section>
+
+<section class="product-grid">
+
+  <div class="card" *ngFor="let product of products" (click)="goToProduct(product)" style="cursor: pointer;">
+
+    <img [src]="product.image" [alt]="product.name">
+
+    <h3>{{ product.name }}</h3>
+
+    <p><b>Product Code:</b> {{ product.productCode }}</p>
+    <p><b>Packing:</b> {{ product.packing }}</p>
+    <p><b>Active Ingredient:</b> {{ product.activeIng }}</p>
+
+    <!-- USE BUTTON (NO NAVIGATION) -->
+    <button class="use-btn" (click)="toggleUse(product); $event.stopPropagation()">
+      Use
+      <span class="arrow" [class.rotate]="product.showUse">&#9662;</span>
+    </button>
+
+    <!-- USE BOX -->
+    <div class="use-box" *ngIf="product.showUse">
+      <p class="typewriter">{{ product.typedUse }}</p>
     </div>
-  
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=70">
-      <h3>Wood Protector</h3>
-      <p>Protects wooden garden material from termite infestation.</p>
-    </div>
-  
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=70">
-      <h3>Termite Bait Stations</h3>
-      <p>Long-lasting termite control for gardens and lawns.</p>
-    </div>
-  
-  </section>
+
+    <button class="add-to-cart-btn" (click)="addToCart(product, $event)">
+      Add to Cart
+    </button>
+
+  </div>
+
+</section>

@@ -1,0 +1,23 @@
+<section *ngIf="product; else notFound" class="product-detail">
+
+    <img [src]="product.image" [alt]="product.name">
+  
+    <h1>{{ product.name }}</h1>
+  
+    <p class="price">
+      <strong>Price:</strong> Rs. {{ product.price }}
+    </p>
+  
+    <p class="use">
+      {{ product.use }}
+    </p>
+  
+    <button class="buy-btn" (click)="addToCart()">
+      Add to Cart
+    </button>
+  
+  </section>
+  
+  <ng-template #notFound>
+    <h2>Product not found</h2>
+  </ng-template>

@@ -1,54 +1,87 @@
 <nav class="navbar">
-
   <!-- LEFT LOGO GROUP -->
   <div class="logo-group">
-    <div class="logo">Home n Garden</div>
-    <div class="slogan">Supplies And Services</div>
+    <div class="logo-row">
+      <img src="assets/logo.png" alt="Logo" class="nav-logo-img">
+    </div>
   </div>
 
-  <!-- NAV LINKS (center) -->
+  <!-- NAV LINKS -->
   <ul class="nav-links">
-    <li><a routerLink="/">Home</a></li>
+    <li>
+      <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+    </li>
 
-    <li class="dropdown">
-      <a routerLink="/gardening-accessories" class="drop-btn">Gardening<br> Accessories ▾</a>
+    <li class="dropdown" routerLinkActive="active-link">
+      <a routerLink="/gardening-accessories" class="drop-btn">
+        Shop
+      </a>
       <ul class="dropdown-menu">
+        <li><a routerLink="/gardening-accessories">Gardening Accessories</a></li>
         <li><a routerLink="/gardening-accessories/pots-planters">Pots & Planters</a></li>
         <li><a routerLink="/gardening-accessories/gardening-tools">Gardening Tools</a></li>
-        <li><a routerLink="/gardening-accessories/grow-bags-water-bags">Grow Bags / Water Bags</a></li>
         <li><a routerLink="/gardening-accessories/seedling-trays">Seedling Trays</a></li>
+        <li><a routerLink="/gardening-accessories/grow-bags-water-bags">Grow Bags/Water Bags</a></li>
       </ul>
     </li>
 
-    <li><a routerLink="/fertilizers-and-seeds">Fertilizers & Seeds</a></li>
+    <li>
+      <a routerLink="/fertilizers-and-seeds" routerLinkActive="active-link">
+        Garden Fertilizers
+      </a>
+    </li>
 
-    <li class="dropdown">
-      <a routerLink="/garden-pest-control" class="drop-btn">Garden Pest<br>Control ▾</a>
+    <li>
+      <a routerLink="/gardening-accessories/gardening-tools" routerLinkActive="active-link">
+        Tools
+      </a>
+    </li>
+
+    <li class="dropdown" routerLinkActive="active-link">
+      <a routerLink="/garden-pest-control" class="drop-btn">
+        Services
+      </a>
       <ul class="dropdown-menu">
-        <li><a routerLink="/insecticides">Insecticides</a></li>
-        <li><a routerLink="/fungicides">Fungicides</a></li>
-        <li><a routerLink="/rodent-control">Rodent Control</a></li>
-        <li><a routerLink="/termite-control">Termite Control</a></li>
+        <li><a routerLink="/garden-pest-control">Pest Control</a></li>
+        <li><a routerLink="/drip-irrigation">Drip Irrigation</a></li>
+        <li><a routerLink="/blogs">Blogs</a></li>
       </ul>
     </li>
 
-    <li><a routerLink="/blogs">Blogs</a></li>
-    <li><a routerLink="/drip-irrigation">Drip Irrigation</a></li>
-    <li><a routerLink="/contact">Contact Us</a></li>
-    <li><a routerLink="/about">About Us</a></li>
+    <li>
+      <a routerLink="/contact" routerLinkActive="active-link">
+        Contact
+      </a>
+    </li>
   </ul>
 
-  <!-- RIGHT SIDE CONTACT INFO -->
-  <div class="nav-contact">
-    <div class="contact-item">
-      📧 info&#64;homengarden.com.pk.com
+  <!-- RIGHT ICONS -->
+  <div class="nav-icons">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search products..." [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()">
+      <button class="icon-btn search-btn" (click)="onSearch()" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+      </button>
     </div>
-    <div class="contact-item">
-      📞 +92 337 9923385
-    </div>
+    <button class="icon-btn" aria-label="User Profile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </button>
+    <button class="icon-btn cart-btn" (click)="goToCart()" aria-label="Shopping Cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+    </button>
   </div>
-
-  <!-- ULTRA-LOW OPACITY BACKGROUND IMAGE -->
-  <!-- <img src="assets/Picture14.png" class="nav-bg-image" alt=""> -->
-
 </nav>

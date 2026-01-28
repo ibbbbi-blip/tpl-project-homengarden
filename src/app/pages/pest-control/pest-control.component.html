@@ -1,16 +1,29 @@
-<section class="page-hero">
-  <h1>Garden Pest Control</h1>
-  <p>Protect your plants with safe and effective solutions.</p>
+<section class="category-hero">
+  <div class="hero-background">
+    <img src="assets/dripirig.jpg" alt="Garden Pest Control" class="hero-image">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Protection Solutions</div>
+    <h1>Garden Pest Control</h1>
+    <p>Protect your plants with safe and effective pest control solutions.</p>
+  </div>
 </section>
 
-<section class="category-grid">
-  <a
-    class="category-card"
-    *ngFor="let c of categories"
-    [routerLink]="c.link"
-  >
-    <img [src]="c.img" [alt]="c.title" />
-    <h3>{{ c.title }}</h3>
-    <p>{{ c.desc }}</p>
-  </a>
+<section class="categories-section">
+  <div class="container">
+    <h2 class="section-title">Choose Your Solution</h2>
+    <div class="category-grid">
+      <a class="category-card" *ngFor="let c of categories" [routerLink]="c.link">
+        <div class="category-image-wrapper">
+          <img [src]="c.img" [alt]="c.title">
+        </div>
+        <div class="category-info">
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.desc }}</p>
+          <span class="category-link">Explore →</span>
+        </div>
+      </a>
+    </div>
+  </div>
 </section>

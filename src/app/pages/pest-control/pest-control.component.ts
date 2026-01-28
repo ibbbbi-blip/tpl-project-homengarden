@@ -27,7 +27,7 @@ export class PestControlComponent {
       title: 'Rodent Control',
       desc: 'Keep rats and mice away from your garden.',
       link: '/rodent-control',
-      img: 'assets/rodents.jpg',
+      img: 'assets/rodento.jpg',
     },
     {
       title: 'Termite Control',

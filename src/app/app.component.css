@@ -1,23 +1,40 @@
+/* ======================= */
+/* APP COMPONENT STYLES */
+/* ======================= */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .page-title {
   text-align: center;
-  margin-top: 80px;
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #2e602a;
+  margin-top: var(--spacing-2xl);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: var(--primary-800);
+  letter-spacing: -0.02em;
 }
 
 .page-subtitle {
   text-align: center;
-  margin-top: 10px;
-  font-size: 1.1rem;
-  color: #444;
+  margin-top: var(--spacing-md);
+  font-size: 1.15rem;
+  color: var(--neutral-600);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .category-info {
-  max-width: 700px;
-  margin: 30px auto;
-  padding: 20px;
-  background: #f4f9f4;
-  border-radius: 10px;
-  border: 1px solid #d9e8d9;
+  max-width: 800px;
+  margin: var(--spacing-2xl) auto;
+  padding: var(--spacing-2xl);
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--neutral-200);
+  box-shadow: var(--shadow-md);
+  line-height: 1.8;
+  color: var(--neutral-700);
 }

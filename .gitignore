@@ -1,15 +1,24 @@
-# See http://help.github.com/ignore-files/ for more about ignoring files.
-
 # Compiled output
 /dist
+/build
 /tmp
 /out-tsc
 /bazel-out
 
 # Node
 /node_modules
-npm-debug.log
-yarn-error.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase
+.firebase
+.firebaserc
 
 # IDEs and editors
 .idea/
@@ -21,20 +30,21 @@ yarn-error.log
 *.sublime-workspace
 
 # Visual Studio Code
-.vscode/*
+.vscode/
 !.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
 !.vscode/extensions.json
-.history/*
 
-# Miscellaneous
+# Angular / React cache
 /.angular/cache
 .sass-cache/
-/connect.lock
+
+# Testing / coverage
 /coverage
-/libpeerconnection.log
 testem.log
+
+# Miscellaneous
+/connect.lock
+/libpeerconnection.log
 /typings
 
 # System files

@@ -1,177 +1,33 @@
-<section class="page-hero">
-  <h1>Insecticides</h1>
-  <p>Effective solutions to protect your plants from harmful insects.</p>
+<section class="wide-banner">
+  <img src="assets/insecticides.webp" class="wide-banner-img" alt="">
+  <div class="wide-banner-content">
+    <h1>Insecticides</h1>
+    <p>Effective solutions to protect your plants from harmful insects.</p>
+  </div>
 </section>
 
 <section class="product-grid">
 
-  <div class="card">
-    <img src="assets/Picture1.png">
-    <h3>DELT EC 25</h3>
+  <div class="card" *ngFor="let item of items" (click)="goToProduct(item)" style="cursor: pointer;">
 
-    <p><b>Product Code:</b> 875101</p>
-    <p><b>Active Ingredients:</b> Deltamethrin EC 25%</p>
-    <p><b>Packing:</b> 01 Liter</p>
-    <p><b>Use:</b> Non-residual insecticide for flies, mosquitoes, beetles, ants, cockroaches & other pests.</p>
+    <img [src]="item.image" [alt]="item.name">
 
-    <p class="price"><b>Price:</b> Rs. 2,450</p>
-  </div>
+    <h3>{{ item.name }}</h3>
+    <p><b>Packing:</b> {{ item.packing }}</p>
 
-  <div class="card">
-    <img src="assets/Picture2.png">
-    <h3>PREMO +</h3>
+    <button class="use-btn" (click)="toggleUse(item); $event.stopPropagation()">
+      Use
+      <span class="arrow" [class.rotate]="item.showUse">▾</span>
+    </button>
 
-    <p><b>Product Code:</b> 875113</p>
-    <p><b>Active Ingredients:</b> Permethrin 25G/L (2.5% EC)</p>
-    <p><b>Packing:</b> 01 Liter</p>
-    <p><b>Use:</b> Controls flies, mosquitoes, ticks, and various home & garden pests.</p>
+    <div class="use-box" *ngIf="item.showUse">
+      <p class="typed">{{ item.typedUse }}</p>
+    </div>
 
-    <p class="price"><b>Price:</b> Rs. 3,150</p>
-  </div>
+    <button class="add-to-cart-btn" (click)="addToCart(item, $event)">
+      Add to Cart
+    </button>
 
-  <div class="card">
-    <img src="assets/Picture3.png">
-    <h3>CYNOCIDE SC-10</h3>
-
-    <p><b>Product Code:</b> 875104</p>
-    <p><b>Active Ingredients:</b> Alpha Cypermethrin EC 25%</p>
-    <p><b>Packing:</b> 01 Liter</p>
-    <p><b>Use:</b> Controls cloth moth, warehouse moth, cockroaches, wood borers, millipedes, flies & bedbugs.</p>
-
-    <p class="price"><b>Price:</b> Rs. 2,980</p>
-  </div>
-
-  <div class="card">
-    <img src="assets/Picture4.png">
-    <h3>TERMONIL</h3>
-
-    <p><b>Product Code:</b> 875102</p>
-    <p><b>Active Ingredients:</b> Fipronil</p>
-    <p><b>Packing:</b> 500 ml</p>
-    <p><b>Use:</b> Controls termites and wood-boring insects.</p>
-
-    <p class="price"><b>Price:</b> Rs. 1,990</p>
-  </div>
-
-  <div class="card">
-    <img src="assets/Picture5.png"> 
-    <h3>DIATOMACEOUS EARTH</h3>
-  
-    <p><b>Product Code:</b> 875103</p>
-    <p><b>Active Ingredients:</b> Silica Dioxide</p>
-    <p><b>Packing:</b> 01 KG</p>
-    <p><b>Use:</b> For effective control of beetles, earwigs, centipedes, fleas, bed bugs and cockroaches, etc.</p>
-  
-    <p class="price"><b>Price:</b> Rs. 1,750</p>
-  </div>
-
-  <div class="card">
-    <img src="assets/Picture6.png">
-    
-    <h3>OPTIGARD ANT GEL TUBE</h3>
-  
-    <p><b>Product Code:</b> 875107</p>
-  
-    <p><b>Active Ingredients:</b> Thiamethoxam</p>
-  
-    <p><b>Packing:</b> Injection Tube</p>
-  
-    <p>
-      <b>Use:</b> For effective control of different species of ants.
-    </p>
-  
-    <p><b>Price:</b> Rs. 950</p>
-  </div>
-
-  <div class="card">
-    <img src="assets/Picture7.png">
-  
-    <h3>AVERT 360 ANT GEL BAIT STATION</h3>
-  
-    <p><b>Product Code:</b> 875108</p>
-  
-    <p><b>Active Ingredients:</b> Abamectin 0.011%</p>
-  
-    <p><b>Packing:</b> 1.98 Grams per station</p>
-  
-    <p>
-      <b>Use:</b> For effective control of Pharaoh ants and a variety of household ants.
-    </p>
-  
-    <p><b>Price:</b> Rs. 750</p>
-  </div>
-
-  <div class="card">
-    <img src="assets/Picture8.png">
-  
-    <h3>BORADUST</h3>
-  
-    <p><b>Product Code:</b> 875111</p>
-  
-    <p><b>Active Ingredients:</b> Boric Acid 99.9%</p>
-  
-    <p><b>Packing:</b> 500 GM</p>
-  
-    <p>
-      <b>Use:</b> For effective control of wood borers, cockroaches, ants, fleas 
-      and other crawling pests.
-    </p>
-  
-    <p><b>Price:</b> Rs. 620</p>
-  </div>
-
-  <div class="card bg-white rounded-xl shadow-lg p-5 text-center">
-
-    <img 
-      src="assets/Picture9.png"
-      class="
-        w-full
-        max-h-60
-        object-contain
-        bg-white
-        p-4
-        rounded-lg
-        transform
-        scale-[0.12]     /* EXTREME zoom out */
-        hover:scale-[0.45]
-        transition-all
-        duration-300
-        ease-out
-      "
-    >
-  
-    <h3 class="text-[#1b4332] mb-2 text-lg font-semibold">
-      BOROIN DUST
-    </h3>
-  
-    <p><b>Product Code:</b> 875112</p>
-    <p><b>Active Ingredients:</b> Boric Acid 90%</p>
-    <p><b>Packing:</b> 500 GM</p>
-    <p><b>Use:</b> For effective control of wood borers, cockroaches, ants, fleas and other crawling pests.</p>
-  
-  </div>
-
-  <div class="card">
-    <img src="assets/Picture10.png">
-    
-    <h3>IMIDA WP 75</h3>
-  
-    <p><b>Product Code:</b> 875113</p>
-    <p><b>Active Ingredients:</b> Imidacloprid 75%</p>
-    <p><b>Packing:</b> 500 GM</p>
-    <p><b>Use:</b> For effective control of flying & crawling insects.</p>
-  </div>
-
-  <div class="card">
-    <img src="assets/Picture12.png">
-  
-    <h3>C- FURON 3G</h3>
-  
-    <p><b>Product Code:</b> 875110</p>
-    <p><b>Active Ingredients:</b> Carbofuran</p>
-    <p><b>Packing:</b> 500 GM</p>
-  
-    <p><b>Use:</b> For effective control of cutworms, nematodes, mango mealy bug etc.</p>
   </div>
 
 </section>
